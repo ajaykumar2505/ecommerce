@@ -32,7 +32,6 @@ public class MyDataRestConfig implements RepositoryRestConfigurer {
     public void configureRepositoryRestConfiguration(RepositoryRestConfiguration config, CorsRegistry cors) {
         HttpMethod[] theUnsupportedActions={HttpMethod.PUT,HttpMethod.POST,HttpMethod.DELETE};
 
-        //disable HTTP method for
         disableHttpMethods(Product.class,config, theUnsupportedActions);
         disableHttpMethods(ProductCategory.class,config, theUnsupportedActions);
         disableHttpMethods(Country.class,config, theUnsupportedActions);
@@ -49,23 +48,17 @@ public class MyDataRestConfig implements RepositoryRestConfigurer {
                 .withCollectionExposure((metadata, httpMethods) -> httpMethods.disable(theUnsupportedActions));
     }
 
-    //call an internal helper method
     private void exposeIds(RepositoryRestConfiguration config){
-        //expose entity ids
 
-        //get a list of all entity classes form entity manager
         Set<EntityType<?>> entities=entityManager.getMetamodel().getEntities();
 
-        //create an array of the entity type
         List<Class> entityClasses=new ArrayList<>();
 
-        //get the entity types for the entities
 
        for(EntityType tempEntityType:entities){
            entityClasses.add(tempEntityType.getJavaType());
        }
 
-       //expose the entity ids for the array of entity/domain types
         Class[] domainTypes=entityClasses.toArray(new Class[0]);
         config.exposeIdsFor(domainTypes);
     }
